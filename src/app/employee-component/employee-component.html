@@ -12,29 +12,69 @@
 
 <h2>Mitarbeiter</h2>
 
+<button (click)="showModal()" class="btn btn-primary">Hozzáadás</button>
+
 <table class="table table-stripped">
-    <thead>
-        <tr>
-            <th>Id</th>
-            <th>Név</th>
-            <th>Település</th>
-            <th>Fizetés</th>
-            <th>Beosztás</th>
-        </tr>
-    </thead>
-    <tbody>
-        @for (employee of employeeList(); track employee.id) {
-            <tr>
-                <td>{{employee.id}}</td>
-                <td>{{employee.name}}</td>
-                <td>{{employee.city}}</td>
-                <td>{{employee.salary}}</td>
-                <td>{{employee.positionId}}</td>
-            </tr>
-          
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Név</th>
+      <th>Település</th>
+      <th>Fizetés</th>
+      <th>Beosztás</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (employee of employeeList(); track employee.id) {
+    <tr>
+      <td>{{employee.id}}</td>
+      <td>{{employee.name}}</td>
+      <td>{{employee.city}}</td>
+      <td>{{employee.salary}}</td>
+      <td>{{employee.positionId}}</td>
+    </tr>
 
-        }
 
-    </tbody>
+    }
+
+  </tbody>
 </table>
 
+
+@if(isModalVisible) {
+<div class="modal dialog" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Hozzáadás</h1>
+        <button (click)="hideModal()" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="employeeForm" (ngSubmit)="save()" id="employeeForm">
+          <div>
+            <label for=""name class="form-label">Name</label>
+            <input type="text" formControlName="name" 
+            class="form-control" id="">
+            <label for="city" class="form-label">City</label>
+            <input type="text" formControlName="city" 
+            class="form-control" id="">
+            <label for="salary" class="form-label">Salary</label>
+            <input type="text" formControlName="salary" 
+            class="form-control" id="">
+            <label for="positionId" class="form-label">Beosztás</label>
+            <input type="text" formControlName="positionId" 
+            class="form-control" id="">
+          </div>
+
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button (click)="hideModal()" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary" form="employeeForm">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop fade show"></div>
+
+}

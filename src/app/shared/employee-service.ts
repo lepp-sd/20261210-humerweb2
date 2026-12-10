@@ -9,4 +9,9 @@ export class EmployeeService {
     findAll() {
         return this.http.get(this.url)
     }
+
+
+    create(employee: any) {
+        return this.http.post(this.url, employee)
+    }
 }
